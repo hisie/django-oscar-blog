@@ -4,184 +4,356 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: django-oscar-blog\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 03:56-0600\n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: apps.py:8 templates/oscar_blog/post_list.html:4
+#: templates/oscar_blog/post_list.html:6
 msgid "Blog"
 msgstr ""
 
+#: dashboard/apps.py:10
 msgid "Blog dashboard"
 msgstr ""
 
+#: dashboard/forms.py:13 templates/oscar/dashboard/blog/index.html:52
 msgid "Title"
 msgstr ""
 
+#: dashboard/forms.py:16 templates/oscar/dashboard/blog/index.html:53
 msgid "Status"
 msgstr ""
 
+#: dashboard/forms.py:70
 msgid "Related products"
 msgstr ""
 
+#: dashboard/forms.py:72
 msgid ""
 "Products this post mentions — shown on the post page and available to the "
 "newsletter."
 msgstr ""
 
+#: dashboard/forms.py:112
 msgid "This field is required."
 msgstr ""
 
+#: dashboard/views.py:28
 msgid "All posts"
 msgstr ""
 
+#: dashboard/views.py:43
 #, python-format
 msgid " with title containing '%s'"
 msgstr ""
 
+#: dashboard/views.py:47
 #, python-format
 msgid " with status '%s'"
 msgstr ""
 
+#: dashboard/views.py:65
 #, python-format
 msgid "Post '%s' saved"
 msgstr ""
 
+#: dashboard/views.py:72 templates/oscar/dashboard/blog/index.html:22
 msgid "Create new post"
 msgstr ""
 
+#: dashboard/views.py:97
 #, python-format
 msgid "Deleted post '%s'"
 msgstr ""
 
-msgid "Draft"
+#: dashboard/views.py:124
+msgid "Saved"
 msgstr ""
 
-msgid "Published"
+#: dashboard/views.py:132 templates/oscar/dashboard/blog/index.html:24
+msgid "Blog categories"
 msgstr ""
 
-msgid "title"
+#: dashboard/views.py:139 templates/oscar/dashboard/blog/index.html:25
+msgid "Author signatures"
 msgstr ""
 
+#: dashboard/views.py:155
+msgid "Deleted"
+msgstr ""
+
+#: models.py:16 models.py:34
+msgid "name"
+msgstr ""
+
+#: models.py:17 models.py:74
 msgid "slug"
 msgstr ""
 
+#: models.py:19
+msgid "position"
+msgstr ""
+
+#: models.py:19
+msgid "Categories are listed from the lowest number."
+msgstr ""
+
+#: models.py:23 models.py:109
+msgid "category"
+msgstr ""
+
+#: models.py:24
+msgid "categories"
+msgstr ""
+
+#: models.py:35
+msgid "biography"
+msgstr ""
+
+#: models.py:38
+msgid "author signature"
+msgstr ""
+
+#: models.py:39
+msgid "author signatures"
+msgstr ""
+
+#: models.py:70
+msgid "Draft"
+msgstr ""
+
+#: models.py:71
+msgid "Published"
+msgstr ""
+
+#: models.py:73
+msgid "title"
+msgstr ""
+
+#: models.py:76
 msgid "excerpt"
 msgstr ""
 
+#: models.py:78
 msgid "Short summary shown in listings and used as a default meta description."
 msgstr ""
 
+#: models.py:80
 msgid "body"
 msgstr ""
 
+#: models.py:82
 msgid "featured image"
 msgstr ""
 
+#: models.py:87
 msgid "author"
 msgstr ""
 
+#: models.py:95
 msgid "status"
 msgstr ""
 
+#: models.py:98
 msgid "published at"
 msgstr ""
 
+#: models.py:102
 msgid ""
 "A post only appears on the storefront once this date has passed and status "
 "is Published."
 msgstr ""
 
+#: models.py:117
+msgid "signed by"
+msgstr ""
+
+#: models.py:122
+msgid "Shown as the article's author, with the biography."
+msgstr ""
+
+#: models.py:125
+msgid "featured"
+msgstr ""
+
+#: models.py:127
+msgid ""
+"Shown large on top of the list. Marking a post unmarks the previous one."
+msgstr ""
+
+#: models.py:130
+msgid "meta keywords"
+msgstr ""
+
+#: models.py:131
 msgid "meta title"
 msgstr ""
 
+#: models.py:132
 msgid "meta description"
 msgstr ""
 
+#: models.py:140
 msgid "related products"
 msgstr ""
 
+#: models.py:147
 msgid "date created"
 msgstr ""
 
+#: models.py:148
 msgid "date updated"
 msgstr ""
 
+#: models.py:153
 msgid "post"
 msgstr ""
 
+#: models.py:154
 msgid "posts"
 msgstr ""
 
+#: templates/oscar/dashboard/blog/delete.html:7
+#: templates/oscar/dashboard/blog/delete.html:17
+#: templates/oscar/dashboard/blog/delete.html:24
 #, python-format
 msgid "Delete post '%(title)s'?"
 msgstr ""
 
+#: templates/oscar/dashboard/blog/delete.html:14
+#: templates/oscar/dashboard/blog/index.html:13
+#: templates/oscar/dashboard/blog/term_form.html:11
+#: templates/oscar/dashboard/blog/term_list.html:11
+#: templates/oscar/dashboard/blog/update.html:13
 msgid "Dashboard"
 msgstr ""
 
+#: templates/oscar/dashboard/blog/delete.html:15
+#: templates/oscar/dashboard/blog/index.html:7
+#: templates/oscar/dashboard/blog/index.html:14
+#: templates/oscar/dashboard/blog/index.html:26
+#: templates/oscar/dashboard/blog/term_list.html:12
+#: templates/oscar/dashboard/blog/update.html:14
 msgid "Blog posts"
 msgstr ""
 
+#: templates/oscar/dashboard/blog/delete.html:29
 msgid "Delete post"
 msgstr ""
 
+#: templates/oscar/dashboard/blog/delete.html:34
 #, python-format
 msgid "Delete post <strong>%(title)s</strong> - are you sure?"
 msgstr ""
 
+#: templates/oscar/dashboard/blog/delete.html:36
 msgid "Deleting..."
 msgstr ""
 
+#: templates/oscar/dashboard/blog/delete.html:36
+#: templates/oscar/dashboard/blog/index.html:73
+#: templates/oscar/dashboard/blog/term_delete.html:15
+#: templates/oscar/dashboard/blog/term_list.html:33
 msgid "Delete"
 msgstr ""
 
+#: templates/oscar/dashboard/blog/delete.html:37
+#: templates/oscar/dashboard/blog/term_delete.html:16
+#: templates/oscar/dashboard/blog/term_form.html:26
+#: templates/oscar/dashboard/blog/update.html:34
 msgid "or"
 msgstr ""
 
+#: templates/oscar/dashboard/blog/delete.html:37
+#: templates/oscar/dashboard/blog/term_delete.html:16
+#: templates/oscar/dashboard/blog/term_form.html:26
+#: templates/oscar/dashboard/blog/update.html:34
 msgid "cancel"
 msgstr ""
 
+#: templates/oscar/dashboard/blog/index.html:32
+#: templates/oscar/dashboard/blog/index.html:38
+#: templates/oscar_blog/post_list.html:27
 msgid "Search"
 msgstr ""
 
+#: templates/oscar/dashboard/blog/index.html:37
 msgid "Searching..."
 msgstr ""
 
+#: templates/oscar/dashboard/blog/index.html:40
 msgid "Reset"
 msgstr ""
 
+#: templates/oscar/dashboard/blog/index.html:54
 msgid "Published at"
 msgstr ""
 
+#: templates/oscar/dashboard/blog/index.html:68
 msgid "Actions"
 msgstr ""
 
+#: templates/oscar/dashboard/blog/index.html:71
 msgid "View"
 msgstr ""
 
+#: templates/oscar/dashboard/blog/index.html:72
 msgid "Edit"
 msgstr ""
 
+#: templates/oscar/dashboard/blog/index.html:85
 msgid "No posts found."
 msgstr ""
 
+#: templates/oscar/dashboard/blog/term_delete.html:13
+#, python-format
+msgid "Delete <strong>%(name)s</strong> - are you sure?"
+msgstr ""
+
+#: templates/oscar/dashboard/blog/term_form.html:25
+#: templates/oscar/dashboard/blog/update.html:33
 msgid "Saving..."
 msgstr ""
 
+#: templates/oscar/dashboard/blog/term_form.html:25
+#: templates/oscar/dashboard/blog/update.html:33
 msgid "Save"
 msgstr ""
 
+#: templates/oscar/dashboard/blog/term_list.html:21
+msgid "Add"
+msgstr ""
+
+#: templates/oscar/dashboard/blog/term_list.html:36
+msgid "Nothing here yet."
+msgstr ""
+
+#: templates/oscar_blog/post_detail.html:32
 msgid "Mentioned products"
 msgstr ""
 
+#: templates/oscar_blog/post_list.html:11
 #, python-format
 msgid "Showing posts tagged \"%(current_tag)s\""
 msgstr ""
 
+#: templates/oscar_blog/post_list.html:12
 msgid "clear filter"
 msgstr ""
 
+#: templates/oscar_blog/post_list.html:18
+msgid "All"
+msgstr ""
+
+#: templates/oscar_blog/post_list.html:25
+msgid "Search articles"
+msgstr ""
+
+#: templates/oscar_blog/post_list.html:53
 msgid "No posts yet."
 msgstr ""

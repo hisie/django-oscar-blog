@@ -2,8 +2,45 @@ from django.conf import settings
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.html import strip_tags
 from django.utils.translation import gettext_lazy as _
 from taggit.managers import TaggableManager
+
+WORDS_PER_MINUTE = 200
+
+
+class Category(models.Model):
+    """What an article is about; the list can be filtered by it. A post has at
+    most one (for free-form labels there are tags)."""
+
+    name = models.CharField(_("name"), max_length=100)
+    slug = models.SlugField(_("slug"), max_length=100, unique=True)
+    position = models.PositiveSmallIntegerField(
+        _("position"), default=0, help_text=_("Categories are listed from the lowest number.")
+    )
+
+    class Meta:
+        verbose_name = _("category")
+        verbose_name_plural = _("categories")
+        ordering = ("position", "name")
+
+    def __str__(self):
+        return self.name
+
+
+class Author(models.Model):
+    """The signature of an article, with the short biography shown under it."""
+
+    name = models.CharField(_("name"), max_length=100)
+    bio = models.CharField(_("biography"), max_length=300, blank=True)
+
+    class Meta:
+        verbose_name = _("author signature")
+        verbose_name_plural = _("author signatures")
+        ordering = ("name",)
+
+    def __str__(self):
+        return self.name
 
 
 class PostQuerySet(models.QuerySet):
@@ -17,6 +54,14 @@ class PostQuerySet(models.QuerySet):
             status=Post.Status.PUBLISHED,
             published_at__isnull=False,
             published_at__lte=timezone.now(),
+        )
+
+    def search(self, text):
+        """Posts with `text` in their title, excerpt or body."""
+        return self.filter(
+            models.Q(title__icontains=text)
+            | models.Q(excerpt__icontains=text)
+            | models.Q(body__icontains=text)
         )
 
 
@@ -59,6 +104,30 @@ class Post(models.Model):
         ),
     )
 
+    category = models.ForeignKey(
+        Category,
+        verbose_name=_("category"),
+        related_name="posts",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+    )
+    byline = models.ForeignKey(
+        Author,
+        verbose_name=_("signed by"),
+        related_name="posts",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        help_text=_("Shown as the article's author, with the biography."),
+    )
+    is_featured = models.BooleanField(
+        _("featured"),
+        default=False,
+        help_text=_("Shown large on top of the list. Marking a post unmarks the previous one."),
+    )
+
+    meta_keywords = models.CharField(_("meta keywords"), max_length=500, blank=True)
     meta_title = models.CharField(_("meta title"), max_length=255, blank=True)
     meta_description = models.CharField(_("meta description"), max_length=255, blank=True)
 
@@ -88,6 +157,11 @@ class Post(models.Model):
     def __str__(self):
         return self.title
 
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        if self.is_featured:
+            Post.objects.filter(is_featured=True).exclude(pk=self.pk).update(is_featured=False)
+
     def get_absolute_url(self):
         return reverse("blog:post-detail", kwargs={"slug": self.slug})
 
@@ -98,6 +172,19 @@ class Post(models.Model):
             and self.published_at is not None
             and self.published_at <= timezone.now()
         )
+
+    @property
+    def reading_time(self):
+        """Minutes to read the body, at least one."""
+        words = len(strip_tags(self.body.replace("<", " <")).split())
+        return max(1, round(words / WORDS_PER_MINUTE))
+
+    @property
+    def byline_name(self):
+        """The signature, else the name of the user who wrote it, else ""."""
+        if self.byline:
+            return self.byline.name
+        return self.author.get_full_name() if self.author else ""
 
     def effective_meta_title(self):
         return self.meta_title or self.title

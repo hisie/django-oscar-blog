@@ -13,6 +13,27 @@
         </p>
     {% endif %}
 
+    {% if categories %}
+        <p class="blog-categories">
+            <a href="{% url 'blog:post-list' %}">{% trans "All" %}</a>
+            {% for category in categories %}
+                <a href="{% url 'blog:post-list' %}?category={{ category.slug }}">{{ category.name }}</a>
+            {% endfor %}
+        </p>
+    {% endif %}
+    <form method="get" action="{% url 'blog:post-list' %}" role="search">
+        <label for="blog-q">{% trans "Search articles" %}</label>
+        <input type="search" name="q" id="blog-q" value="{{ query }}">
+        <button type="submit">{% trans "Search" %}</button>
+    </form>
+
+    {% if featured %}
+        <article class="blog-post-featured">
+            <h2><a href="{{ featured.get_absolute_url }}">{{ featured.title }}</a></h2>
+            <p>{{ featured.excerpt }}</p>
+        </article>
+    {% endif %}
+
     {% for post in posts %}
         <article class="blog-post-teaser">
             {% if post.featured_image %}
@@ -29,7 +50,7 @@
             {% endif %}
         </article>
     {% empty %}
-        <p>{% trans "No posts yet." %}</p>
+        {% if not featured %}<p>{% trans "No posts yet." %}</p>{% endif %}
     {% endfor %}
 
     {% include "oscar/partials/pagination.html" %}

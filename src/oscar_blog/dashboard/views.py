@@ -1,3 +1,4 @@
+from django import forms
 from django.conf import settings
 from django.contrib import messages
 from django.http import HttpResponseRedirect
@@ -6,10 +7,11 @@ from django.utils.translation import gettext_lazy as _
 from django.views import generic
 from oscar.core.loading import get_classes
 
-from oscar_blog.models import Post
+from oscar_blog.models import Author, Category, Post
 
-PostSearchForm, PostUpdateForm = get_classes(
-    "oscar_blog.dashboard.forms", ("PostSearchForm", "PostUpdateForm")
+PostSearchForm, PostUpdateForm, CategoryForm, AuthorForm = get_classes(
+    "oscar_blog.dashboard.forms",
+    ("PostSearchForm", "PostUpdateForm", "CategoryForm", "AuthorForm"),
 )
 
 
@@ -94,3 +96,95 @@ class PostDeleteView(generic.DeleteView):
     def get_success_url(self):
         messages.success(self.request, _("Deleted post '%s'") % self.object.title)
         return reverse("dashboard:blog-post-list")
+
+
+class TermMixin:
+    """Categories and author signatures: the same plain list, form and delete
+    pages, told apart by these names."""
+
+    model = None
+    url_prefix = ""
+    heading = ""
+
+    def list_url(self):
+        return reverse(f"dashboard:{self.url_prefix}-list")
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context.update(
+            heading=self.heading,
+            list_url=self.list_url(),
+            create_url_name=f"dashboard:{self.url_prefix}-create",
+            update_url_name=f"dashboard:{self.url_prefix}-update",
+            delete_url_name=f"dashboard:{self.url_prefix}-delete",
+        )
+        return context
+
+    def get_success_url(self):
+        messages.success(self.request, _("Saved"))
+        return self.list_url()
+
+
+class CategoryMixin(TermMixin):
+    model = Category
+    form_class = CategoryForm
+    url_prefix = "blog-category"
+    heading = _("Blog categories")
+
+
+class AuthorMixin(TermMixin):
+    model = Author
+    form_class = AuthorForm
+    url_prefix = "blog-author"
+    heading = _("Author signatures")
+
+
+class TermListView(generic.ListView):
+    template_name = "oscar/dashboard/blog/term_list.html"
+    context_object_name = "terms"
+
+
+class TermFormView:
+    template_name = "oscar/dashboard/blog/term_form.html"
+
+
+class TermDeleteView(generic.DeleteView):
+    template_name = "oscar/dashboard/blog/term_delete.html"
+    context_object_name = "term"
+
+    def get_success_url(self):
+        messages.success(self.request, _("Deleted"))
+        return self.list_url()
+
+
+class CategoryListView(CategoryMixin, TermListView):
+    pass
+
+
+class CategoryCreateView(CategoryMixin, TermFormView, generic.CreateView):
+    pass
+
+
+class CategoryUpdateView(CategoryMixin, TermFormView, generic.UpdateView):
+    pass
+
+
+class CategoryDeleteView(CategoryMixin, TermDeleteView):
+    # DeleteView's own empty form, not the mixin's model form.
+    form_class = forms.Form
+
+
+class AuthorListView(AuthorMixin, TermListView):
+    pass
+
+
+class AuthorCreateView(AuthorMixin, TermFormView, generic.CreateView):
+    pass
+
+
+class AuthorUpdateView(AuthorMixin, TermFormView, generic.UpdateView):
+    pass
+
+
+class AuthorDeleteView(AuthorMixin, TermDeleteView):
+    form_class = forms.Form

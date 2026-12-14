@@ -5,8 +5,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-14
+
+### Added
+
+- Post categories (`Category`, one per post) and author signatures with a short
+  biography (`Author`), both edited from the post list in the dashboard.
+- A featured post (`is_featured`, one at a time), `meta_keywords`,
+  `reading_time` and `byline_name`.
+- List view: `?category=` and `?q=` filters, `categories`, `current_category`,
+  `query` and `featured` in the context. Detail view: `more_posts`.
+
 ### Changed
 
+- The list shows 9 posts a page (was 12). Unfiltered, the featured post (or the
+  newest) is in `featured` and no longer in `posts`: a host's own list template
+  must show it.
 - Development status is now Production/Stable (was Alpha).
 
 ## [0.5.1] - 2026-10-09

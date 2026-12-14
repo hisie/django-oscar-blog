@@ -27,8 +27,8 @@ def test_list_view_only_shows_published_posts_to_anonymous(client):
     response = client.get(reverse("blog:post-list"))
 
     assert response.status_code == 200
-    titles = [post.title for post in response.context["posts"]]
-    assert titles == [published.title]
+    assert response.context["featured"].title == published.title
+    assert list(response.context["posts"]) == []
 
 
 def test_list_view_shows_drafts_to_staff(client, django_user_model):

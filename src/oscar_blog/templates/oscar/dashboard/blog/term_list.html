@@ -1,0 +1,40 @@
+{% extends 'oscar/dashboard/layout.html' %}
+{% load i18n %}
+
+{% block body_class %}{{ block.super }} blog{% endblock %}
+
+{% block title %}{{ heading }} | {{ block.super }}{% endblock %}
+
+{% block breadcrumbs %}
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'dashboard:index' %}">{% trans "Dashboard" %}</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'dashboard:blog-post-list' %}">{% trans "Blog posts" %}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ heading }}</li>
+        </ol>
+    </nav>
+{% endblock %}
+
+{% block header %}
+    <div class="page-header">
+        <a href="{% url create_url_name %}" class="btn btn-primary float-right">
+            <i class="fas fa-plus-circle"></i> {% trans "Add" %}
+        </a>
+        <h1>{{ heading }}</h1>
+    </div>
+{% endblock header %}
+
+{% block dashboard_content %}
+    <table class="table table-striped table-bordered table-hover">
+        <tbody>
+            {% for term in terms %}
+                <tr>
+                    <td><a href="{% url update_url_name pk=term.pk %}">{{ term.name }}</a></td>
+                    <td class="text-right"><a class="btn btn-secondary" href="{% url delete_url_name pk=term.pk %}">{% trans "Delete" %}</a></td>
+                </tr>
+            {% empty %}
+                <tr><td>{% trans "Nothing here yet." %}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock dashboard_content %}

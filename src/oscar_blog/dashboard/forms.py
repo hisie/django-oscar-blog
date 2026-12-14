@@ -4,7 +4,7 @@ from django.utils.translation import gettext_lazy as _
 from oscar.apps.dashboard.catalogue.widgets import ProductSelectMultiple
 from oscar.core.loading import get_model
 
-from oscar_blog.models import Post
+from oscar_blog.models import Author, Category, Post
 
 Product = get_model("catalogue", "Product")
 
@@ -48,6 +48,19 @@ def _related_products_widget() -> forms.Widget:
     if getattr(settings, "OSCAR_BLOG_PRODUCT_AUTOCOMPLETE", False):
         return ProductSelectMultiple(attrs={"class": "select2 product-select"})
     return forms.SelectMultiple(attrs={"size": 10})
+
+
+class CategoryForm(forms.ModelForm):
+    class Meta:
+        model = Category
+        fields = ("name", "slug", "position")
+
+
+class AuthorForm(forms.ModelForm):
+    class Meta:
+        model = Author
+        fields = ("name", "bio")
+        widgets = {"bio": forms.Textarea(attrs={"rows": 3, "class": "no-widget-init"})}
 
 
 class PostUpdateForm(forms.ModelForm):
@@ -104,6 +117,9 @@ class PostUpdateForm(forms.ModelForm):
         fields = (
             "title",
             "slug",
+            "category",
+            "byline",
+            "is_featured",
             "excerpt",
             "body",
             "featured_image",
@@ -111,6 +127,7 @@ class PostUpdateForm(forms.ModelForm):
             "published_at",
             "meta_title",
             "meta_description",
+            "meta_keywords",
             "related_products",
             "tags",
         )

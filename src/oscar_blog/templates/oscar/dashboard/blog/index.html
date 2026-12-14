@@ -21,6 +21,8 @@
         <a href="{% url 'dashboard:blog-post-create' %}" class="btn btn-primary float-right">
             <i class="fas fa-plus-circle"></i> {% trans "Create new post" %}
         </a>
+        <a href="{% url 'dashboard:blog-category-list' %}" class="btn btn-secondary float-right mr-2">{% trans "Blog categories" %}</a>
+        <a href="{% url 'dashboard:blog-author-list' %}" class="btn btn-secondary float-right mr-2">{% trans "Author signatures" %}</a>
         <h1>{% trans "Blog posts" %}</h1>
     </div>
 {% endblock header %}

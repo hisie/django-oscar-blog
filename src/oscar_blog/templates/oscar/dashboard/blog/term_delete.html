@@ -1,0 +1,19 @@
+{% extends 'oscar/dashboard/layout.html' %}
+{% load i18n %}
+
+{% block body_class %}{{ block.super }} create-page blog{% endblock %}
+
+{% block title %}{{ heading }} | {{ block.super }}{% endblock %}
+
+{% block headertext %}{{ term.name }}{% endblock %}
+
+{% block dashboard_content %}
+    <form method="post" class="card card-body">
+        {% csrf_token %}
+        <p>{% blocktrans with name=term.name %}Delete <strong>{{ name }}</strong> - are you sure?{% endblocktrans %}</p>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">{% trans "Delete" %}</button>
+            {% trans "or" %} <a href="{{ list_url }}">{% trans "cancel" %}</a>.
+        </div>
+    </form>
+{% endblock dashboard_content %}
