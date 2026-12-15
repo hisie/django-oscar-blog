@@ -5,6 +5,24 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-15
+
+### Fixed
+
+- A post with status Published and no "published at" date is live at once. It used
+  to stay hidden from visitors (and could not be the featured post): only a date
+  already passed counted. A date still schedules a post for later.
+
+### Added
+
+- `PostQuerySet.newest_first()` and `Post.shown_date`: undated posts are ordered
+  and dated by their creation. The lists and "more posts" use them.
+
+### Changed
+
+- The help text of "published at" says an empty date publishes at once (migration
+  `0004`, no data changes).
+
 ## [0.6.0] - 2026-12-14
 
 ### Added

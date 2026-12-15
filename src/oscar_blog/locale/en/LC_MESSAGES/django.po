@@ -165,8 +165,8 @@ msgstr ""
 
 #: models.py:102
 msgid ""
-"A post only appears on the storefront once this date has passed and status "
-"is Published."
+"Leave empty to publish as soon as the status is Published. "
+"With a date, the post appears once it has passed."
 msgstr ""
 
 #: models.py:117

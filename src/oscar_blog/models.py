@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.db.models.functions import Coalesce
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import strip_tags
@@ -46,15 +47,19 @@ class Author(models.Model):
 class PostQuerySet(models.QuerySet):
     def published(self):
         """Posts visible to an anonymous storefront visitor: status is
-        published *and* the publish date has actually arrived — a post
-        can be marked published ahead of time and stay hidden until then,
-        same "activated but not yet live" shape as catalogue.Product's
-        web_activated field."""
-        return self.filter(
-            status=Post.Status.PUBLISHED,
-            published_at__isnull=False,
-            published_at__lte=timezone.now(),
+        published *and* either no publish date (live at once) or one that has
+        arrived — a post can be marked published ahead of time and stay hidden
+        until then, same "activated but not yet live" shape as
+        catalogue.Product's web_activated field."""
+        return self.filter(status=Post.Status.PUBLISHED).filter(
+            models.Q(published_at__isnull=True) | models.Q(published_at__lte=timezone.now())
         )
+
+    def newest_first(self):
+        """By the date a post shows (see `Post.shown_date`): a post without a
+        publish date counts from its creation, instead of sorting first or last
+        as a missing value would."""
+        return self.order_by(Coalesce("published_at", "date_created").desc(), "-date_created")
 
     def search(self, text):
         """Posts with `text` in their title, excerpt or body."""
@@ -99,8 +104,8 @@ class Post(models.Model):
         null=True,
         blank=True,
         help_text=_(
-            "A post only appears on the storefront once this date has passed "
-            "and status is Published."
+            "Leave empty to publish as soon as the status is Published. "
+            "With a date, the post appears once it has passed."
         ),
     )
 
@@ -167,11 +172,14 @@ class Post(models.Model):
 
     @property
     def is_published(self):
-        return (
-            self.status == self.Status.PUBLISHED
-            and self.published_at is not None
-            and self.published_at <= timezone.now()
+        return self.status == self.Status.PUBLISHED and (
+            self.published_at is None or self.published_at <= timezone.now()
         )
+
+    @property
+    def shown_date(self):
+        """The date to show: the publish date, else the day it was created."""
+        return self.published_at or self.date_created
 
     @property
     def reading_time(self):

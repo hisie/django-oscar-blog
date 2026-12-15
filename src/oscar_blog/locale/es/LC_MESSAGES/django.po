@@ -163,11 +163,9 @@ msgstr "publicado el"
 
 #: models.py:102
 msgid ""
-"A post only appears on the storefront once this date has passed and status "
-"is Published."
-msgstr ""
-"Un artículo solo aparece en la tienda cuando ha pasado esta fecha y su "
-"estado es Publicado."
+"Leave empty to publish as soon as the status is Published. "
+"With a date, the post appears once it has passed."
+msgstr "Déjalo vacío para publicarlo en cuanto el estado sea Publicado. Con una fecha, el artículo aparece cuando esa fecha haya pasado."
 
 #: models.py:117
 msgid "signed by"

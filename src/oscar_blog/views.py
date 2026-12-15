@@ -11,7 +11,7 @@ class VisiblePostMixin:
     behaviour for a page that shouldn't reveal it exists at all."""
 
     def get_queryset(self):
-        qs = Post.objects.all()
+        qs = Post.objects.newest_first()
         if self.request.user.is_authenticated and self.request.user.is_staff:
             return qs
         return qs.published()
@@ -33,7 +33,7 @@ class PostListView(VisiblePostMixin, ListView):
     def get_featured(self):
         if not hasattr(self, "_featured"):
             # Never a draft, even for the staff who see drafts in the list.
-            visible = Post.objects.published().select_related("category", "byline", "author")
+            visible = Post.objects.published().newest_first().select_related("category", "byline", "author")
             self._featured = None
             if not any(self._filters().values()):
                 self._featured = visible.filter(is_featured=True).first() or visible.first()
@@ -83,7 +83,9 @@ class PostDetailView(VisiblePostMixin, DetailView):
 
     def get_more_posts(self):
         """Other published articles: those of the same category first."""
-        others = Post.objects.published().exclude(pk=self.object.pk).select_related("category")
+        others = (
+            Post.objects.published().newest_first().exclude(pk=self.object.pk).select_related("category")
+        )
         found = []
         if self.object.category_id:
             found = list(others.filter(category_id=self.object.category_id)[: self.more_posts])

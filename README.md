@@ -138,6 +138,14 @@ certainly already is — it's the products dashboard). If it isn't, turning
 this setting on will fail with a `NoReverseMatch` on
 `dashboard:catalogue-product-lookup`, not silently.
 
+## Publishing
+
+A post is shown to visitors when its status is Published **and** its "published at"
+date is either empty (live at once) or already past; a future date schedules it.
+Staff see every post in the list. Lists are ordered by `Post.shown_date` (the publish
+date, else the creation date) with `PostQuerySet.newest_first()`; use both in your own
+templates and queries.
+
 ## Categories, signatures and the featured post
 
 A post has at most one `Category` and can be signed by an `Author` (name and short
@@ -145,6 +153,46 @@ biography); both are created from the buttons on the dashboard's post list. One 
 at a time can be `is_featured`. The list filters with `?category=<slug>`, `?q=` and
 `?tag=`; unfiltered, `featured` holds the marked post (else the newest) and `posts`
 holds the rest. The bundled templates are bare: a host is expected to override them.
+
+## Django admin
+
+The package ships no `ModelAdmin` of its own: editing is meant to happen in Oscar's
+dashboard (see above), and a host's admin site is the host's to arrange. To look into
+the blog from `/admin/` (for support, say), register the models in an `admin.py` of
+one of your own installed apps (Django finds it by itself):
+
+```python
+from django.contrib import admin
+from oscar_blog.models import Author, Category, Post
+
+
+@admin.register(Category)
+class BlogCategoryAdmin(admin.ModelAdmin):
+    list_display = ("name", "slug", "position")
+    list_editable = ("position",)
+    prepopulated_fields = {"slug": ("name",)}
+
+
+@admin.register(Author)
+class BlogAuthorAdmin(admin.ModelAdmin):
+    list_display = ("name", "bio")
+    search_fields = ("name",)
+
+
+@admin.register(Post)
+class BlogPostAdmin(admin.ModelAdmin):
+    list_display = ("title", "status", "published_at", "category", "byline", "is_featured")
+    list_filter = ("status", "is_featured", "category")
+    search_fields = ("title", "slug", "excerpt")
+    prepopulated_fields = {"slug": ("title",)}
+    # Pick users and products by id instead of from a dropdown of every row.
+    raw_id_fields = ("author", "related_products")
+    readonly_fields = ("date_created", "date_updated")
+```
+
+Tags (`django-taggit`) appear in the admin by themselves once `taggit` is in
+`INSTALLED_APPS` and its admin is not unregistered. Saving a post as featured in the
+admin also unmarks the previous one, as in the dashboard.
 
 ## Tags
 
