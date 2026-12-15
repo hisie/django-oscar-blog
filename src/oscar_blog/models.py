@@ -1,3 +1,6 @@
+import html
+import unicodedata
+
 from django.conf import settings
 from django.db import models
 from django.db.models.functions import Coalesce
@@ -8,6 +11,17 @@ from django.utils.translation import gettext_lazy as _
 from taggit.managers import TaggableManager
 
 WORDS_PER_MINUTE = 200
+
+
+def fold(text):
+    """Lower case, without accents, for searching: "Jardín" and "JARDIN" both give
+    "jardin". The ñ is a letter of its own in Spanish and is kept ("caña" is not "cana")."""
+    folded = []
+    for char in unicodedata.normalize("NFD", text):
+        if unicodedata.combining(char) and not (char == "\u0303" and folded and folded[-1] in "nN"):
+            continue
+        folded.append(char)
+    return unicodedata.normalize("NFC", "".join(folded)).casefold()
 
 
 class Category(models.Model):
@@ -62,12 +76,22 @@ class PostQuerySet(models.QuerySet):
         return self.order_by(Coalesce("published_at", "date_created").desc(), "-date_created")
 
     def search(self, text):
-        """Posts with `text` in their title, excerpt or body."""
-        return self.filter(
-            models.Q(title__icontains=text)
-            | models.Q(excerpt__icontains=text)
-            | models.Q(body__icontains=text)
+        """Posts with `text` in their title, excerpt or body, ignoring case and
+        accents (and the body's HTML tags). Done in Python over this queryset's own
+        posts, so it works on any database (an "unaccent" in SQL needs one that has
+        it); a blog is small enough for that."""
+        needle = fold(text.strip())
+        if not needle:
+            return self
+        candidates = self.model._default_manager.filter(pk__in=self.values("pk")).values_list(
+            "pk", "title", "excerpt", "body"
         )
+        found = [
+            pk
+            for pk, title, excerpt, body in candidates
+            if needle in fold(" ".join((title, excerpt, html.unescape(strip_tags(body)))))
+        ]
+        return self.filter(pk__in=found)
 
 
 class Post(models.Model):

@@ -5,6 +5,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-15
+
+### Fixed
+
+- The list's `?q=` search ignores accents and case: "jardin" finds "Jardín". The ñ is kept
+  apart from the n. The body is searched without its HTML tags. Done in Python over the visible
+  posts (no database extension needed). The dashboard's title filter is unchanged.
+
 ## [0.6.1] - 2026-12-15
 
 ### Fixed

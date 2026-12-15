@@ -151,7 +151,7 @@ templates and queries.
 A post has at most one `Category` and can be signed by an `Author` (name and short
 biography); both are created from the buttons on the dashboard's post list. One post
 at a time can be `is_featured`. The list filters with `?category=<slug>`, `?q=` and
-`?tag=`; unfiltered, `featured` holds the marked post (else the newest) and `posts`
+`?tag=` (`?q=` ignores case and accents, and the ñ stays apart from the n); unfiltered, `featured` holds the marked post (else the newest) and `posts`
 holds the rest. The bundled templates are bare: a host is expected to override them.
 
 ## Django admin
